@@ -188,7 +188,10 @@ const prefill = autofill ? {
         btn.textContent = 'Message sent!';
         btn.style.background = '#16a34a';
       } else {
-        btn.textContent = 'Something went wrong — try again';
+        btn.textContent =
+          res.status === 429
+            ? 'Too many attempts — try again in a few minutes'
+            : 'Something went wrong — try again';
         btn.style.background = '#dc2626';
         btn.disabled = false;
       }
