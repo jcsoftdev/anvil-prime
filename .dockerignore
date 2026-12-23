@@ -1,0 +1,14 @@
+.git
+.github
+.vscode
+.claude
+.atl
+.astro
+.project-brain
+.env*
+node_modules
+dist
+docs
+tests
+*.md
+!src/**/*.md
