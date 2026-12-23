@@ -1,12 +1,12 @@
-import { beforeEach, expect, test } from 'bun:test';
+import { beforeEach, expect, mock, test } from 'bun:test';
 
-Object.assign(process.env, {
+mock.module('astro:env/server', () => ({
   CONTACT_RECIPIENTS: 'team@example.com',
   GMAIL_USER: 'sender@example.com',
   GOOGLE_CLIENT_ID: 'test-client',
   GOOGLE_CLIENT_SECRET: 'test-secret',
   GOOGLE_REFRESH_TOKEN: 'test-refresh',
-});
+}));
 
 const { POST } = await import('../src/pages/api/contact');
 

@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
@@ -7,10 +7,21 @@ import { EnumChangefreq } from 'sitemap';
 
 const MAX_REQUEST_BODY_BYTES = 64 * 1024;
 
+const serverSecret = () => envField.string({ context: 'server', access: 'secret' });
+
 export default defineConfig({
   site: 'https://anvilprime.com',
   output: 'server',
   adapter: node({ mode: 'standalone', bodySizeLimit: MAX_REQUEST_BODY_BYTES }),
+  env: {
+    schema: {
+      CONTACT_RECIPIENTS: serverSecret(),
+      GMAIL_USER: serverSecret(),
+      GOOGLE_CLIENT_ID: serverSecret(),
+      GOOGLE_CLIENT_SECRET: serverSecret(),
+      GOOGLE_REFRESH_TOKEN: serverSecret(),
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) =>

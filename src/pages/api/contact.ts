@@ -1,11 +1,16 @@
+import {
+  CONTACT_RECIPIENTS,
+  GMAIL_USER,
+  GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET,
+  GOOGLE_REFRESH_TOKEN,
+} from 'astro:env/server';
 import type { APIRoute } from 'astro';
 import { rateLimitKey, resolveClientIp } from '../../utils/client-ip';
 
-const RECIPIENTS =
-  (import.meta.env.CONTACT_RECIPIENTS as string)
-    ?.split(',')
-    .map((e: string) => e.trim())
-    .filter(Boolean) ?? [];
+const RECIPIENTS = CONTACT_RECIPIENTS.split(',')
+  .map((recipient) => recipient.trim())
+  .filter(Boolean);
 
 const FIELD_LIMITS = {
   first_name: 100,
@@ -91,9 +96,9 @@ async function getAccessToken(): Promise<string> {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
-      client_id: import.meta.env.GOOGLE_CLIENT_ID as string,
-      client_secret: import.meta.env.GOOGLE_CLIENT_SECRET as string,
-      refresh_token: import.meta.env.GOOGLE_REFRESH_TOKEN as string,
+      client_id: GOOGLE_CLIENT_ID,
+      client_secret: GOOGLE_CLIENT_SECRET,
+      refresh_token: GOOGLE_REFRESH_TOKEN,
       grant_type: 'refresh_token',
     }),
   });
@@ -172,10 +177,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   try {
     const accessToken = await getAccessToken();
-    const gmailUser = import.meta.env.GMAIL_USER as string;
 
     const raw = buildRawEmail(
-      `"Anvil Prime Contact" <${gmailUser}>`,
+      `"Anvil Prime Contact" <${GMAIL_USER}>`,
       RECIPIENTS,
       email,
       `Contact Form — ${first_name} ${last_name}`,
