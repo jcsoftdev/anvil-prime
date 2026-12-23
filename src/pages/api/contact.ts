@@ -7,6 +7,7 @@ import {
 } from 'astro:env/server';
 import type { APIRoute } from 'astro';
 import { rateLimitKey, resolveClientIp } from '../../utils/client-ip';
+import { buildRawEmail } from '../../utils/email';
 
 const RECIPIENTS = CONTACT_RECIPIENTS.split(',')
   .map((recipient) => recipient.trim())
@@ -112,28 +113,6 @@ async function getAccessToken(): Promise<string> {
   return json.access_token as string;
 }
 
-function buildRawEmail(
-  from: string,
-  to: string[],
-  replyTo: string,
-  subject: string,
-  body: string
-): string {
-  const lines = [
-    `From: ${from}`,
-    `To: ${to.join(', ')}`,
-    `Reply-To: ${replyTo}`,
-    `Subject: ${subject}`,
-    'Content-Type: text/plain; charset=utf-8',
-    '',
-    body,
-  ];
-  return btoa(unescape(encodeURIComponent(lines.join('\r\n'))))
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '');
-}
-
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!request.headers.get('content-type')?.includes('application/json')) {
     return jsonResponse(400, { error: 'Invalid content type' });
@@ -178,13 +157,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
     const accessToken = await getAccessToken();
 
-    const raw = buildRawEmail(
-      `"Anvil Prime Contact" <${GMAIL_USER}>`,
-      RECIPIENTS,
-      email,
-      `Contact Form — ${first_name} ${last_name}`,
-      text
-    );
+    const raw = buildRawEmail({
+      from: `"Anvil Prime Contact" <${GMAIL_USER}>`,
+      to: RECIPIENTS,
+      replyTo: email,
+      subject: `Contact Form — ${first_name} ${last_name}`,
+      body: text,
+    });
 
     const sendRes = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
       method: 'POST',
@@ -201,6 +180,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       return jsonResponse(500, { error: 'Failed to send email' });
     }
 
+    console.info('[contact] accepted by gmail', await sendRes.text());
     return jsonResponse(200, { ok: true });
   } catch (err) {
     console.error('[contact] send failed', err);
