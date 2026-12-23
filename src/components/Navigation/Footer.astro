@@ -1,107 +1,74 @@
 ---
-import { SITE_NAME, CONTACT_EMAIL } from '../../utils/constants';
+import { industries } from '../../data/industries';
+import { services } from '../../data/services';
+import { CONTACT_EMAIL, SITE_NAME } from '../../utils/constants';
+import Logo from './Logo.astro';
+
+const columns = [
+  {
+    title: 'Services',
+    links: services.map(({ slug, name }) => ({ label: name, href: `/services/${slug}` })),
+  },
+  {
+    title: 'Industries',
+    links: industries.map(({ slug, name }) => ({ label: name, href: `/industries/${slug}` })),
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Careers', href: '/careers' },
+      { label: 'Case studies', href: '/case-studies' },
+      { label: 'Insights', href: '/insights' },
+    ],
+  },
+  {
+    title: 'Contact',
+    links: [
+      { label: 'Start a project', href: '/contact' },
+      { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+    ],
+  },
+];
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer style="background: var(--t-bg-section); position: relative; overflow: hidden;">
-  <!-- Grid texture background -->
-  <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 72px 72px; pointer-events: none;"></div>
-
-  <div class="px-5 lg:px-12" style="max-width: 1440px; margin: 0 auto; padding-top: 80px; padding-bottom: 32px; position: relative;">
-
-    <!-- Main grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] gap-12 pb-16 border-b" style="border-color: var(--t-border);">
-
-      <!-- Brand column -->
-      <div>
-        <a href="/" aria-label="Anvil Prime home" style="display: inline-flex; align-items: center; gap: 10px; color: var(--t-heading); text-decoration: none;">
-          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="30" height="30" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="6" y="6" width="20" height="20" fill="#1478c8"/>
-            <rect x="6" y="6" width="20" height="4" fill="#2cb7e8"/>
-            <line x1="1" y1="1" x2="31" y2="31" stroke="#2cb7e8" stroke-width="1" opacity="0.5"/>
-          </svg>
-          <span style="font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1;">
-            Anvil<span style="color: #2cb7e8;">Prime</span>
-          </span>
-        </a>
-        <p style="font-size: 14px; line-height: 1.6; color: var(--t-body); max-width: 320px; margin-top: 20px;">
-          Senior nearshore engineering pods for U.S. teams. Applied AI, data engineering, and modern backend systems — built to production standards.
+<footer class="band-ink">
+  <div class="wrap pt-16 pb-10 lg:pt-20">
+    <div class="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.6fr_1fr_1.4fr_0.8fr_1.2fr]">
+      <div class="col-span-2 lg:col-span-1">
+        <Logo />
+        <p class="type-small mt-5 max-w-[34ch]">
+          Senior nearshore engineering pods for U.S. teams. Applied AI, data engineering, and modern
+          backend systems, built to production standards.
         </p>
       </div>
-
-      <!-- Services column -->
-      <div>
-        <h2 style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #2cb7e8; margin-bottom: 20px; margin-top: 0;">Services</h2>
-        <nav aria-label="Services links">
-          <a href="/services/industry-ai" class="footer-link">Industry AI</a>
-          <a href="/services/workflows-ai" class="footer-link">Workflows AI</a>
-          <a href="/services/sdlc-ai" class="footer-link">SDLC AI</a>
-        </nav>
-      </div>
-
-      <!-- Industries column -->
-      <div>
-        <h2 style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #2cb7e8; margin-bottom: 20px; margin-top: 0;">Industries</h2>
-        <nav aria-label="Industries links">
-          <a href="/industries/banking-financial-services" class="footer-link">Banking &amp; Financial Services</a>
-          <a href="/industries/healthcare-life-sciences" class="footer-link">Healthcare &amp; Life Sciences</a>
-          <a href="/industries/media-entertainment" class="footer-link">Media &amp; Entertainment</a>
-          <a href="/industries/retail-cpg" class="footer-link">Retail &amp; CPG</a>
-        </nav>
-      </div>
-
-      <!-- Company column -->
-      <div>
-        <h2 style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #2cb7e8; margin-bottom: 20px; margin-top: 0;">Company</h2>
-        <nav aria-label="Company links">
-          <a href="/about" class="footer-link">About</a>
-          <a href="/careers" class="footer-link">Careers</a>
-          <a href="/insights" class="footer-link">Insights</a>
-        </nav>
-      </div>
-
-      <!-- Contact column -->
-      <div>
-        <h2 style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #2cb7e8; margin-bottom: 20px; margin-top: 0;">Contact</h2>
-        <nav aria-label="Contact links">
-          <a href="/contact" class="footer-link">New business</a>
-          <a href="/contact" class="footer-link">Media inquiries</a>
-          <a href={`mailto:${CONTACT_EMAIL}`} class="footer-link">{CONTACT_EMAIL}</a>
-        </nav>
-      </div>
-
+      {
+        columns.map((column) => (
+          <nav aria-label={column.title}>
+            <h2 class="type-small font-semibold">{column.title}</h2>
+            <ul class="type-small mt-3">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class="inline-block py-1.5 hover:text-heading hover:underline">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
     </div>
-
-    <!-- Bottom bar -->
-    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 28px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-muted); flex-wrap: wrap; gap: 16px;">
+    <div
+      class="mt-14 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pt-6 text-sm text-muted"
+    >
       <span>© {currentYear} {SITE_NAME} Ltd. All rights reserved.</span>
-      <div style="display: flex; gap: 32px;">
-        <a href="/privacy" class="footer-link-muted">Privacy</a>
-        <a href="/terms" class="footer-link-muted">Terms</a>
-        <span>Accessibility · WCAG AA</span>
-      </div>
+      <span class="flex gap-6">
+        <a href="/privacy" class="hover:text-heading hover:underline">Privacy</a>
+        <a href="/terms" class="hover:text-heading hover:underline">Terms</a>
+      </span>
     </div>
-
   </div>
 </footer>
-
-<style>
-  .footer-link {
-    color: var(--t-body);
-    text-decoration: none;
-    font-size: 14px;
-    display: block;
-    margin-bottom: 10px;
-    transition: color 0.15s;
-  }
-  .footer-link:hover { color: var(--t-heading); }
-
-  .footer-link-muted {
-    color: var(--t-muted);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-  .footer-link-muted:hover { color: var(--t-heading); }
-</style>

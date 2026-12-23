@@ -1,29 +1,20 @@
 ---
+import Button from '../components/UI/Button.astro';
 import Base from '../layouts/Base.astro';
-import Navbar from '../components/Navigation/Navbar.astro';
 ---
 
 <Base title="Page Not Found" noindex>
-  <Navbar />
-  <main class="pt-20" style="background: var(--t-bg-section);">
-    <div class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4">
-      <div class="max-w-3xl mx-auto text-center w-full">
-        <div
-          class="font-display font-semibold leading-none mb-8 select-none"
-          aria-hidden="true"
-          style="font-size: clamp(100px, 20vw, 280px); color: var(--t-border-strong);"
-        >
-          404
-        </div>
-        <h1 class="font-display font-semibold mb-4" style="font-size: clamp(24px, 3vw, 36px); letter-spacing: -0.02em; color: var(--t-heading);">Page not found</h1>
-        <p class="text-[17px] leading-relaxed mb-8 max-w-md mx-auto" style="color: var(--t-body);">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors" style="background: #1478c8;">
-          Go Home
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-        </a>
+  <section class="section">
+    <div class="wrap min-h-[40vh]">
+      <h1 class="type-display">We can't find that page</h1>
+      <p class="type-lede mt-6 max-w-[50ch]">
+        It may have moved, or the link may be wrong. The home page and our case studies are good
+        places to pick things up.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href="/">Go to the home page</Button>
+        <Button href="/case-studies" variant="secondary">See our work</Button>
       </div>
     </div>
-  </main>
+  </section>
 </Base>

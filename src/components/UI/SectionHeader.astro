@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  lede?: string;
+}
+
+const { title, lede } = Astro.props;
+---
+
+<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+  <div class="max-w-3xl">
+    <h2 class="type-title">{title}</h2>
+    {lede && <p class="type-lede mt-5 max-w-[60ch]">{lede}</p>}
+  </div>
+  <slot />
+</div>

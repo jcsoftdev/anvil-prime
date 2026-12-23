@@ -1,0 +1,28 @@
+---
+import { services } from '../../data/services';
+import Arrow from '../UI/Arrow.astro';
+---
+
+<ul class="border-t border-line">
+  {
+    services.map((service) => (
+      <li class="border-b border-line">
+        <a
+          href={`/services/${service.slug}`}
+          class="group grid gap-x-12 gap-y-4 py-8 lg:grid-cols-[1fr_1.3fr_1.3fr_auto] lg:py-10"
+        >
+          <h3 class="type-title text-[1.75rem] group-hover:text-link">{service.name}</h3>
+          <p class="max-w-[46ch]">{service.description}</p>
+          <ul class="type-small space-y-1 text-muted">
+            {service.capabilities.map((capability) => (
+              <li>{capability.title}</li>
+            ))}
+          </ul>
+          <span class="hidden pt-2 text-link transition-transform duration-200 group-hover:translate-x-1 lg:block">
+            <Arrow />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

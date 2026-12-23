@@ -1,80 +1,54 @@
 ---
 export const prerender = true;
-import { Image } from 'astro:assets';
+import teamImg from '../assets/images/hero-consulting.jpg';
+import CallToAction from '../components/Sections/CallToAction.astro';
+import Commitments from '../components/Sections/Commitments.astro';
+import WorkingHours from '../components/Sections/WorkingHours.astro';
+import CapabilityList from '../components/UI/CapabilityList.astro';
+import PageHeader from '../components/UI/PageHeader.astro';
 import Base from '../layouts/Base.astro';
-import Navbar from '../components/Navigation/Navbar.astro';
-import aboutBg from '../assets/images/about.jpg';
 
 const values = [
-  { name: 'Ownership', description: "We treat every project like it's our own product. No handoffs to nowhere." },
-  { name: 'Craft', description: 'We care about the quality of what we build — not just whether it ships.' },
-  { name: 'Transparency', description: "No surprises. Clients always know where things stand, especially when it's complicated." },
-  { name: 'Speed', description: 'We move fast without creating debt. Working software over perfect documentation.' },
+  {
+    title: 'Ownership',
+    description: "We treat every project like it's our own product. No handoffs to nowhere.",
+  },
+  {
+    title: 'Craft',
+    description: 'We care about the quality of what we build, not just whether it ships.',
+  },
+  {
+    title: 'Transparency',
+    description:
+      "No surprises. Clients always know where things stand, especially when it's complicated.",
+  },
+  {
+    title: 'Speed',
+    description:
+      'We move fast without creating debt. Working software over perfect documentation.',
+  },
 ];
 ---
 
-<Base title="About Us" description="Learn about Anvil Prime — who we are, what we believe, and how we work.">
-  <Navbar />
-  <main class="pt-20" style="background: #060b17;">
-
-    <!-- Page Header -->
-    <section class="relative overflow-hidden" style="background: #060b17;">
-      <Image
-        src={aboutBg}
-        alt=""
-        aria-hidden="true"
-        widths={[768, 1280, 1920]}
-        sizes="100vw"
-        width={1920}
-        height={1080}
-        class="absolute inset-0 w-full h-full object-cover"
-        style="opacity: 0.35;"
-        loading="eager"
-      />
-      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(6,11,23,0.15) 0%, rgba(6,11,23,0.55) 100%);"></div>
-      <div class="absolute inset-0" aria-hidden="true" style="background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 48px 48px;"></div>
-      <div class="relative z-10 max-w-4xl mx-auto px-5 lg:px-12 py-28 sm:py-36 lg:py-44">
-        <div class="font-mono text-[11px] tracking-[0.18em] uppercase flex items-center gap-2.5 mb-6" style="color: #2cb7e8;">
-          <span style="opacity:0.7">01</span>
-          <span class="inline-block w-6 h-px bg-current opacity-50"></span>
-          <span>About</span>
-        </div>
-        <h1 class="font-display font-semibold text-white leading-tight" style="font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.035em; margin: 0 0 24px;">
-          We're Experienced Engineers Who<br />Started a Company
-        </h1>
-        <p class="text-[17px] leading-relaxed max-w-2xl" style="color: rgba(255,255,255,0.65);">
-          Anvil Prime was founded by engineers who got tired of consulting firms that over-promised and under-delivered. We built the firm we wanted to work with.
-        </p>
-      </div>
-    </section>
-
-    <!-- Values -->
-    <section class="relative overflow-hidden py-16 sm:py-20 lg:py-24" style="background: var(--t-bg-card);" aria-label="Our values">
-      <div class="max-w-7xl mx-auto px-5 lg:px-12">
-        <h2 class="font-display font-semibold text-center mb-16" style="font-size: clamp(24px, 3vw, 36px); letter-spacing: -0.02em; color: var(--t-heading);">How We Work</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-          {values.map((value) => (
-            <div class="relative border" style="background: var(--t-bg-card); border-color: var(--t-border); padding: 32px;">
-              <div class="absolute top-0 left-0 h-0.5" style="width: 48px; background: #2cb7e8;"></div>
-              <h3 class="font-display font-semibold mb-3" style="font-size: 18px; color: var(--t-heading);">{value.name}</h3>
-              <p class="text-[14px] leading-relaxed" style="color: var(--t-body);">{value.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="relative overflow-hidden py-16 sm:py-20 lg:py-24" style="background: var(--t-bg-section);">
-      <div class="max-w-3xl mx-auto px-5 lg:px-12 text-center">
-        <h2 class="font-display font-semibold mb-4" style="font-size: clamp(24px, 3vw, 36px); letter-spacing: -0.02em; color: var(--t-heading);">Want to Work Together?</h2>
-        <p class="text-[17px] leading-relaxed mb-8" style="color: var(--t-body);">Tell us about your project and we'll get back to you within one business day.</p>
-        <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold border transition-colors" style="border-color: var(--t-border-strong); color: var(--t-heading);">
-          Get in Touch
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-        </a>
-      </div>
-    </section>
-
-  </main>
+<Base
+  title="About Us"
+  description="Learn about Anvil Prime: who we are, what we believe, and how we work."
+>
+  <PageHeader
+    title="Experienced engineers who started a company"
+    lede="Anvil Prime was founded by engineers who got tired of consulting firms that over-promised and under-delivered. We built the firm we wanted to work with."
+    image={teamImg}
+  />
+  <WorkingHours />
+  <section class="pt-[clamp(4rem,2.5rem+6vw,8rem)]">
+    <div class="wrap">
+      <h2 class="sr-only">What you can count on</h2>
+      <Commitments />
+    </div>
+  </section>
+  <CapabilityList title="How we work" items={values} />
+  <CallToAction
+    title="Want to work together?"
+    text="Tell us about your project and we'll get back to you within one business day."
+  />
 </Base>

@@ -1,0 +1,53 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  title: string;
+  lede: string;
+  image?: ImageMetadata;
+  back?: { label: string; href: string };
+}
+
+const { title, lede, image, back } = Astro.props;
+---
+
+<section class="bg-surface">
+  <div
+    class:list={[
+      'wrap grid gap-10 py-14 sm:py-20 lg:py-24',
+      image && 'items-center lg:grid-cols-[1.15fr_1fr] lg:gap-16',
+    ]}
+  >
+    <div>
+      {
+        back && (
+          <a
+            href={back.href}
+            class="type-small mb-8 inline-flex items-center gap-2 font-semibold text-link hover:underline"
+          >
+            <Arrow direction="left" />
+            {back.label}
+          </a>
+        )
+      }
+      <h1 class="type-display max-w-[18ch]">{title}</h1>
+      <p class="type-lede mt-6 max-w-[56ch]">{lede}</p>
+      <slot />
+    </div>
+    {
+      image && (
+        <Image
+          src={image}
+          alt=""
+          widths={[480, 768, 1200]}
+          sizes="(min-width: 1024px) 36rem, 100vw"
+          class="aspect-[3/2] w-full rounded-md object-cover lg:aspect-[5/4]"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )
+    }
+  </div>
+</section>

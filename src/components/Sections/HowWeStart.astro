@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import workImg from '../../assets/images/insight-engineering-culture.jpg';
+import { steps } from '../../data/engagement';
+import Commitments from './Commitments.astro';
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="type-title">From first call to first commit</h2>
+        <ol class="mt-10 space-y-8">
+          {
+            steps.map((step, index) => (
+              <li class="grid grid-cols-[2.5rem_1fr] gap-x-4">
+                <span
+                  aria-hidden="true"
+                  class="flex size-10 items-center justify-center rounded-full border border-line-strong font-semibold text-heading"
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 class="type-subtitle pt-1">{step.title}</h3>
+                  <p class="mt-2 max-w-[52ch]">{step.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <Image
+        src={workImg}
+        alt="A team planning work together at a whiteboard"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 38rem, 100vw"
+        class="aspect-[3/2] w-full rounded-md object-cover lg:aspect-square"
+      />
+    </div>
+    <Commitments class="mt-16 lg:mt-24" />
+  </div>
+</section>

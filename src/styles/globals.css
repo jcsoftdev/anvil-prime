@@ -1,202 +1,91 @@
-@import './animations.css';
 @import 'tailwindcss';
 
-@theme {
-  /* Brand — extracted from Anvil Prime logo */
-  --color-accent: #1478c8;       /* accessible brand blue — 4.8:1 on white ✓ */
-  --color-accent-dark: #0c5ea5;  /* hover/pressed — 6.5:1 on white ✓ */
-  --color-accent-bright: #2cb7e8; /* decorative cyan (logo cube face) */
-  --color-accent-light: #cbe9f8; /* light tint */
-  --color-accent-ghost: #ebf6fc; /* near-white tint */
-  --color-accent-dim: #6ec5e8;   /* muted brand */
-  --color-accent-muted: #a8d8f0; /* pale brand */
 
-  /* Surfaces — inspired by logo background */
-  --color-base: #ffffff;
-  --color-base-alt: #f0f8fd;     /* light blue-tinted section bg */
-  --color-base-muted: #e2f2fb;   /* stronger blue surface */
-  --color-dark: #1a2b4a;         /* logo text navy */
+@theme inline {
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
 
-  /* Text — blue-gray scale matching logo character */
-  --color-heading: #1a2b4a;      /* logo navy — 14:1 on white ✓ */
-  --color-body: #2d3d58;         /* dark blue-gray — 9:1 on white ✓ */
-  --color-secondary: #445870;    /* mid blue-gray — 6:1 on white ✓ */
-  --color-muted: #5e7290;        /* muted — 4.5:1 on white ✓ */
-  --color-subtle: #8098b8;       /* subtle — large text only (3:1) */
-  --color-faint: #b0c4d8;        /* decorative only */
-
-  /* Borders */
-  --color-border: #c8dff0;
-  --color-border-strong: #a8c8e0;
-  --color-border-dark: #2d3d58;
-
-  /* Feedback */
-  --color-success: #047857;      /* emerald-700 — 5.1:1 on white ✓ */
-  --color-success-bg: #d1fae5;
-
-  /* Dark surfaces */
-  --color-ink: #0b1322;
-  --color-ink-alt: #101a33;
-  --color-ink-deep: #0f1a30;
-  --color-ink-line: #22304d;
-
-  /* Typography */
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Cal Sans', 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
 }
-
-/* ── Semantic theme tokens ──────────────────────────────────────────────────
-   Dark mode is the default (no data-theme attribute).
-   Light mode activates with data-theme="light" on <html>.
-   Components use --t-* tokens exclusively — never hardcode mode-specific hex. */
 
 :root {
-  /* Text */
-  --t-heading:       #e7eef9;
-  --t-body:          rgba(255,255,255,0.65);
-  --t-muted:         rgba(255,255,255,0.5);
-
-  /* Surfaces */
-  --t-bg-section:    #101a33;
-  --t-bg-card:       #0b1322;
-  --t-bg-card-hover: #0f1a30;
-  --t-bg-image:      #060b17;
-
-  /* Borders */
-  --t-border:        rgba(255,255,255,0.1);
-  --t-border-strong: rgba(255,255,255,0.3);
-
-  /* Nav */
-  --t-nav-scrolled-bg:     rgba(11, 19, 34, 0.88);
-  --t-nav-scrolled-border: rgba(255,255,255,0.1);
-
-  /* Illustration SVG tokens (dark default) */
-  --illu-bg:      #050d1a;
-  --illu-surface: #0a1628;
-  --illu-frame:   #07111f;
+  color-scheme: light;
+  --ground: #ffffff;
+  --surface: #f1f5fa;
+  --heading: #12213d;
+  --body: #3b4c67;
+  --muted: #56677f;
+  --line: #d3dde8;
+  --line-strong: #8a9cb1;
+  --accent: #1371bd;
+  --accent-hover: #0c5a9a;
+  --on-accent: #ffffff;
+  --link: #0f66ad;
+  --danger: #b42318;
+  --success: #067647;
 }
 
-html[data-theme="light"] {
-  /* Text */
-  --t-heading:       #1a2b4a;
-  --t-body:          #445870;
-  --t-muted:         #5e7290;
-
-  /* Surfaces */
-  --t-bg-section:    #f2f7fc;
-  --t-bg-card:       #ffffff;
-  --t-bg-card-hover: #e8f1fa;
-  --t-bg-image:      #e8f1fa;
-
-  /* Borders */
-  --t-border:        #c8dff0;
-  --t-border-strong: #a8c8e0;
-
-  /* Nav */
-  --t-nav-scrolled-bg:     rgba(255, 255, 255, 0.95);
-  --t-nav-scrolled-border: rgba(26, 43, 74, 0.1);
-
-  /* Illustration SVG tokens (light) */
-  --illu-bg:      #ddeef9;
-  --illu-surface: #b8d8ef;
-  --illu-frame:   #cce6f7;
+[data-theme='dark'],
+.band-ink {
+  color-scheme: dark;
+  --ground: #0b1528;
+  --surface: #121f38;
+  --heading: #f0f5fb;
+  --body: #bac7d9;
+  --muted: #97a7be;
+  --line: #263752;
+  --line-strong: #5d7190;
+  --accent: #2cb7e8;
+  --accent-hover: #63cdf1;
+  --on-accent: #08162c;
+  --link: #63cdf1;
+  --danger: #ff9b8f;
+  --success: #6ad7a3;
 }
 
-
-/* ── Insights cards — light mode image treatment ────────────────────────────
-   opacity-50 looks disabled on light bg; raise it and add a brand-blue tint. */
-html[data-theme="light"] [data-insight-img-wrap] img {
-  opacity: 0.9 !important;
+[data-theme='dark'] .band-ink {
+  --ground: #101d35;
+  --surface: #182844;
 }
-html[data-theme="light"] .group:hover [data-insight-img-wrap] img {
-  opacity: 1 !important;
-}
-html[data-theme="light"] [data-insight-img-wrap]::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(20,120,200,0.28) 0%, rgba(44,183,232,0.12) 100%);
-  pointer-events: none;
-}
-
-/* ── CaseStudies image col — light mode treatment ───────────────────────────
-   Dark mode: low opacity + dark overlay → moody.
-   Light mode: higher opacity + brand-blue overlay → editorial duotone. */
-html[data-theme="light"] #cs-img-col img {
-  opacity: 0.9 !important;
-}
-html[data-theme="light"] [data-cs-img-overlay] {
-  background: linear-gradient(105deg, rgba(20,120,200,0.5) 0%, rgba(44,183,232,0.25) 55%, rgba(20,120,200,0.25) 100%) !important;
-}
-
-/* ── Navbar light mode overrides ────────────────────────────────────────────
-   Two states need dark text in light mode:
-   1. Scrolled (frosted glass bg): always dark regardless of page hero
-   2. Un-scrolled + .light-hero (page has light bg behind navbar): dark text */
-
-/* Scrolled state */
-html[data-theme="light"] #navbar.is-scrolled a,
-html[data-theme="light"] #navbar.is-scrolled button {
-  color: var(--t-heading) !important;
-}
-html[data-theme="light"] #navbar.is-scrolled .logo-mark rect:first-child {
-  stroke: var(--t-heading) !important;
-}
-html[data-theme="light"] #navbar.is-scrolled #theme-toggle,
-html[data-theme="light"] #navbar.is-scrolled [data-nav-secondary] {
-  border-color: var(--t-border) !important;
-}
-html[data-theme="light"] #navbar.is-scrolled {
-  color: var(--t-heading);
-}
-
-/* Logo mark: shadow so silver 'A' is legible on light backgrounds */
-html[data-theme="light"] #navbar.is-scrolled .navbar-logo-mark,
-html[data-theme="light"] #navbar.light-hero .navbar-logo-mark {
-  filter: drop-shadow(0 1px 3px rgba(20, 120, 200, 0.25)) drop-shadow(0 0 1px rgba(26, 43, 74, 0.3));
-}
-
-/* Un-scrolled on light-background pages (.light-hero class set by JS) */
-html[data-theme="light"] #navbar.light-hero:not(.is-scrolled) a,
-html[data-theme="light"] #navbar.light-hero:not(.is-scrolled) button {
-  color: var(--t-heading) !important;
-}
-html[data-theme="light"] #navbar.light-hero:not(.is-scrolled) .logo-mark rect:first-child {
-  stroke: var(--t-heading) !important;
-}
-html[data-theme="light"] #navbar.light-hero:not(.is-scrolled) #theme-toggle,
-html[data-theme="light"] #navbar.light-hero:not(.is-scrolled) [data-nav-secondary] {
-  border-color: var(--t-border) !important;
-}
-
-/* ── Prose token class — replaces hardcoded dark-mode prose styles ───────────
-   Use class="prose-token" on prose containers instead of encoding dark colors. */
-.prose-token h2,
-.prose-token h3 { color: var(--t-heading); }
-.prose-token strong { color: var(--t-heading); }
-.prose-token code { background: var(--t-border); }
-
-/* ── Grid lines — light mode: make texture faint so it doesn't dominate ─────
-   Dark mode: rgba(255,255,255,0.04) is already very subtle.
-   Light mode: that same white line barely shows on a light bg, which is fine.
-   No override needed — but if pages want a brand-tinted line, add here. */
 
 @layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-
   html {
     scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+    scrollbar-color: var(--line-strong) var(--ground);
   }
 
   body {
-    font-family: var(--font-sans);
-    color: var(--color-heading);
-    background: var(--color-base);
     margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--body);
+    background: var(--ground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   img {
@@ -204,14 +93,148 @@ html[data-theme="light"] #navbar.light-hero:not(.is-scrolled) [data-nav-secondar
     max-width: 100%;
   }
 
-  /* Astro's <Image widths> wraps in <picture>. Make it layout-transparent
-     so w-full h-full object-cover on the inner <img> works correctly. */
-  picture {
-    display: contents;
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 80rem);
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: clamp(4rem, 2.5rem + 6vw, 8rem);
+  }
+
+  .band-ink {
+    background: var(--ground);
+    color: var(--body);
+  }
+
+  .type-display {
+    font-size: clamp(2.375rem, 1.6rem + 3.4vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .type-title {
+    font-size: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .type-subtitle {
+    font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .type-lede {
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+    line-height: 1.55;
+  }
+
+  .type-small {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .text-link {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .field {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    font: inherit;
+    color: var(--heading);
+    background: var(--ground);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    caret-color: var(--accent);
+  }
+
+  select.field {
+    padding-right: 2.5rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237587a1' stroke-width='1.75'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+  }
+
+  .field::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: var(--muted);
+  }
+
+  .field:focus-visible {
+    outline-offset: 0;
+    border-color: var(--link);
+    border-radius: 6px;
+  }
+
+  .prose > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .prose > h2 {
+    margin-top: 3rem;
+    font-size: 1.625rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .prose li + li {
+    margin-top: 0.5rem;
+  }
+
+  .prose li::marker {
+    color: var(--accent);
+  }
+
+  .prose strong {
+    color: var(--heading);
   }
 }

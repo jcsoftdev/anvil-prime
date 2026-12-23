@@ -1,0 +1,27 @@
+---
+import Arrow from '../UI/Arrow.astro';
+import Button from '../UI/Button.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Have a system worth building?',
+  text = "Most engagements begin with a 45-minute architecture review at no cost. We'll tell you honestly whether we're the right partner, and who to call if we aren't.",
+} = Astro.props;
+---
+
+<section class="band-ink border-b border-line">
+  <div class="wrap grid items-end gap-10 py-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:py-24">
+    <h2 class="type-display max-w-[14ch]">{title}</h2>
+    <div>
+      <p class="type-lede max-w-[48ch]">{text}</p>
+      <Button href="/contact" class="mt-8">
+        Book a free architecture review
+        <Arrow />
+      </Button>
+    </div>
+  </div>
+</section>

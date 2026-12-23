@@ -1,0 +1,26 @@
+---
+import type { Capability } from '../../data/services';
+
+interface Props {
+  title: string;
+  items: Capability[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <h2 class="type-title">{title}</h2>
+    <dl class="border-t border-line">
+      {
+        items.map((item) => (
+          <div class="grid gap-2 border-b border-line py-7 sm:grid-cols-[1fr_1.4fr] sm:gap-10">
+            <dt class="type-subtitle font-semibold text-heading">{item.title}</dt>
+            <dd>{item.description}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

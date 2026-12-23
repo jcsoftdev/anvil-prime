@@ -1,0 +1,28 @@
+---
+import { getCaseStudies } from '../../data/case-studies';
+
+const studies = await getCaseStudies();
+---
+
+<section aria-label="Results for our clients" class="bg-accent text-on-accent">
+  <ul class="wrap grid md:grid-cols-3">
+    {
+      studies.map((study) => (
+        <li class="border-on-accent/30 not-first:border-t md:not-first:border-t-0 md:not-first:border-l md:not-first:pl-10">
+          <a
+            href={`/case-studies/${study.id}`}
+            class="group grid h-full grid-cols-[7.5rem_1fr] items-center gap-4 py-6 focus-visible:outline-on-accent md:block md:py-9"
+          >
+            <span class="type-title block font-semibold">{study.data.kpi}</span>
+            <span class="type-small block md:mt-2">
+              <span class="block font-semibold underline-offset-4 group-hover:underline">
+                {study.data.kpiLabel}
+              </span>
+              <span class="block">{study.data.client}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,24 @@
+---
+import { industries } from '../../data/industries';
+import Arrow from '../UI/Arrow.astro';
+---
+
+<ul class="grid border-t border-line-strong md:grid-cols-2 md:gap-x-16">
+  {
+    industries.map((industry) => (
+      <li class="border-b border-line-strong">
+        <a href={`/industries/${industry.slug}`} class="group flex h-full items-start gap-6 py-7">
+          <span class="flex-1">
+            <span class="type-subtitle block font-semibold text-heading group-hover:text-link">
+              {industry.name}
+            </span>
+            <span class="mt-1.5 block max-w-[48ch]">{industry.description}</span>
+          </span>
+          <span class="pt-2 text-link transition-transform duration-200 group-hover:translate-x-1">
+            <Arrow />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

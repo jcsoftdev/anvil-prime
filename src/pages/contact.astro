@@ -1,201 +1,233 @@
 ---
 export const prerender = true;
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Navbar from '../components/Navigation/Navbar.astro';
+import { industries } from '../data/industries';
+import { services } from '../data/services';
 import { CONTACT_EMAIL } from '../utils/constants';
-import contactBg from '../assets/images/contact.jpg';
 
-const industries = ['Media & Entertainment', 'Banking, Financial Services & Insurance', 'Healthcare & Life Sciences', 'Retail & CPG', 'Other'];
-const interests = ['Industry AI', 'Workflows AI', 'SDLC AI', 'Staff Augmentation', 'Advisory / Strategy', 'Not sure yet'];
+const industryOptions = [...industries.map(({ name }) => name), 'Other'];
+const interestOptions = [
+  ...services.map(({ name }) => name),
+  'Staff Augmentation',
+  'Advisory / Strategy',
+  'Not sure yet',
+];
 
-const autofill = Astro.url.searchParams.get('autofill') === 'true';
-const prefill = autofill ? {
-  first_name: 'Jane',
-  last_name:  'Smith',
-  email:      'jane.smith@acmecorp.com',
-  company:    'Acme Corp',
-  job_title:  'VP of Engineering',
-  country:    'United States',
-  industry:   'Healthcare & Life Sciences',
-  interest:   'SDLC AI',
-  notes:      'We are looking to accelerate our development lifecycle using AI tooling. Currently running 4 squads and shipping every 2 weeks.',
-} : {
-  first_name: '', last_name: '', email: '', company: '',
-  job_title: '', country: '', industry: '', interest: '', notes: '',
-};
+const nextSteps = [
+  'We reply within one business day.',
+  'Most engagements begin with a 45-minute architecture review, at no cost.',
+  "We tell you honestly whether we're the right partner, and who to call if we aren't.",
+];
 ---
 
-<Base title="Contact" description="Talk to the Anvil Prime team about your next AI project.">
-  <Navbar />
-  <main class="pt-20" style="background: #060b17;">
-
-    <!-- Page Header -->
-    <section class="relative overflow-hidden" style="background: #060b17;">
-      <Image
-        src={contactBg}
-        alt=""
-        aria-hidden="true"
-        widths={[768, 1280, 1920]}
-        sizes="100vw"
-        width={1920}
-        height={1080}
-        class="absolute inset-0 w-full h-full object-cover"
-        style="opacity: 0.35;"
-        loading="eager"
-      />
-      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(6,11,23,0.15) 0%, rgba(6,11,23,0.55) 100%);"></div>
-      <div class="absolute inset-0" aria-hidden="true" style="background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 48px 48px;"></div>
-      <div class="relative z-10 max-w-4xl mx-auto px-5 lg:px-12 py-28 sm:py-36 lg:py-44">
-        <div class="font-mono text-[11px] tracking-[0.18em] uppercase flex items-center gap-2.5 mb-6" style="color: #2cb7e8;">
-          <span style="opacity:0.7">01</span>
-          <span class="inline-block w-6 h-px bg-current opacity-50"></span>
-          <span>Contact</span>
-        </div>
-        <h1 class="font-display font-semibold text-white leading-tight" style="font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.035em; margin: 0 0 24px;">Let's Talk</h1>
-        <p class="text-[17px] leading-relaxed max-w-2xl" style="color: rgba(255,255,255,0.65);">Tell us about your project. We respond within one business day.</p>
-      </div>
-    </section>
-
-    <!-- Form Section -->
-    <section class="relative overflow-hidden py-16 sm:py-20 lg:py-24" style="background: var(--t-bg-card);">
-      <div class="max-w-2xl mx-auto px-5 lg:px-12">
-        <form
-          id="contact-form"
-          data-form="contact"
-          class="space-y-5 p-5 sm:p-8"
-          style="background: var(--t-bg-card); border: 1px solid var(--t-border);"
-        >
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="first-name" style="color: var(--t-muted);">First Name <span style="color: #2cb7e8;">*</span></label>
-              <input id="first-name" name="first_name" type="text" required placeholder="Jane" value={prefill.first_name}
-                class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-                style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="last-name" style="color: var(--t-muted);">Last Name <span style="color: #2cb7e8;">*</span></label>
-              <input id="last-name" name="last_name" type="text" required placeholder="Smith" value={prefill.last_name}
-                class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-                style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="email" style="color: var(--t-muted);">Email <span style="color: #2cb7e8;">*</span></label>
-            <input id="email" name="email" type="email" required placeholder="jane@company.com" value={prefill.email}
-              class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-              style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="country" style="color: var(--t-muted);">Country</label>
-              <input id="country" name="country" type="text" placeholder="United States" value={prefill.country}
-                class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-                style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="company" style="color: var(--t-muted);">Company</label>
-              <input id="company" name="company" type="text" placeholder="Acme Corp" value={prefill.company}
-                class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-                style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="job-title" style="color: var(--t-muted);">Job Title</label>
-            <input id="job-title" name="job_title" type="text" placeholder="VP of Engineering" value={prefill.job_title}
-              class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-              style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);" />
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="industry" style="color: var(--t-muted);">Industry</label>
-            <select id="industry" name="industry"
-              class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-              style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);">
-              <option value="" style="background: var(--t-bg-card);">Select your industry...</option>
-              {industries.map(ind => <option value={ind} selected={prefill.industry === ind} style="background: var(--t-bg-card);">{ind}</option>)}
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="interest" style="color: var(--t-muted);">I'm interested in</label>
-            <select id="interest" name="interest"
-              class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8]"
-              style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);">
-              <option value="" style="background: var(--t-bg-card);">Select a service...</option>
-              {interests.map(i => <option value={i} selected={prefill.interest === i} style="background: var(--t-bg-card);">{i}</option>)}
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-mono tracking-[0.14em] uppercase mb-2" for="notes" style="color: var(--t-muted);">Additional Notes</label>
-            <textarea id="notes" name="notes" rows="4" placeholder="What are you building? What's the challenge? What have you tried?"
-              class="w-full px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2cb7e8] resize-none"
-              style="color: var(--t-heading); background: var(--t-bg-section); border: 1px solid var(--t-border);">{prefill.notes}</textarea>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <input id="terms" name="terms" type="checkbox" required
-              class="mt-1 h-4 w-4 focus:ring-[#2cb7e8] focus:ring-offset-0"
-              style="accent-color: #1478c8;" />
-            <label for="terms" class="text-sm leading-relaxed" style="color: var(--t-muted);">
-              I agree to the <a href="/privacy" style="color: #2cb7e8;" class="hover:underline">Privacy Policy</a> and <a href="/terms" style="color: #2cb7e8;" class="hover:underline">Terms of Service</a>.
-            </label>
-          </div>
-
-          <button type="submit"
-            class="w-full py-4 text-white font-semibold text-sm hover:opacity-90 transition-opacity"
-            style="background: #1478c8;">
-            Send Message
-          </button>
-        </form>
-
-        <p class="text-center text-sm mt-6" style="color: var(--t-muted);">
-          Or email us at <a href={`mailto:${CONTACT_EMAIL}`} style="color: #2cb7e8;" class="hover:underline">{CONTACT_EMAIL}</a>
+<Base title="Contact" description="Talk to the Anvil Prime team about your next project.">
+  <section class="bg-surface">
+    <div class="wrap grid gap-12 py-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20 lg:py-24">
+      <div>
+        <h1 class="type-display">Let's talk</h1>
+        <p class="type-lede mt-6 max-w-[42ch]">
+          Tell us what you're building and where it hurts. Here is what happens next:
+        </p>
+        <ol class="mt-8 max-w-[46ch] border-t border-line-strong">
+          {
+            nextSteps.map((step, index) => (
+              <li class="grid grid-cols-[2rem_1fr] border-b border-line-strong py-4">
+                <span class="font-semibold text-heading">{index + 1}</span>
+                {step}
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-8">
+          Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} class="text-link">{CONTACT_EMAIL}</a>
         </p>
       </div>
-    </section>
 
-  </main>
+      <form id="contact-form" class="grid gap-5 rounded-lg bg-ground p-6 sm:grid-cols-2 sm:p-9">
+        <div>
+          <label for="first-name">First name</label>
+          <input
+            id="first-name"
+            name="first_name"
+            type="text"
+            autocomplete="given-name"
+            maxlength="100"
+            required
+            class="field"
+          />
+        </div>
+        <div>
+          <label for="last-name">Last name</label>
+          <input
+            id="last-name"
+            name="last_name"
+            type="text"
+            autocomplete="family-name"
+            maxlength="100"
+            required
+            class="field"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="email">Work email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            class="field"
+          />
+        </div>
+        <div>
+          <label for="company">Company <span class="optional">(optional)</span></label>
+          <input
+            id="company"
+            name="company"
+            type="text"
+            autocomplete="organization"
+            maxlength="200"
+            class="field"
+          />
+        </div>
+        <div>
+          <label for="job-title">Job title <span class="optional">(optional)</span></label>
+          <input
+            id="job-title"
+            name="job_title"
+            type="text"
+            autocomplete="organization-title"
+            maxlength="200"
+            class="field"
+          />
+        </div>
+        <div>
+          <label for="country">Country <span class="optional">(optional)</span></label>
+          <input
+            id="country"
+            name="country"
+            type="text"
+            autocomplete="country-name"
+            maxlength="100"
+            class="field"
+          />
+        </div>
+        <div>
+          <label for="industry">Industry <span class="optional">(optional)</span></label>
+          <select id="industry" name="industry" class="field">
+            <option value="">Select your industry</option>
+            {industryOptions.map((option) => <option value={option}>{option}</option>)}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="interest">I'm interested in <span class="optional">(optional)</span></label>
+          <select id="interest" name="interest" class="field">
+            <option value="">Select a service</option>
+            {interestOptions.map((option) => <option value={option}>{option}</option>)}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="notes">About your project <span class="optional">(optional)</span></label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="5"
+            maxlength="5000"
+            placeholder="What are you building? What's the challenge? What have you tried?"
+            class="field"></textarea>
+        </div>
+        <div class="flex items-start gap-3 sm:col-span-2">
+          <input id="terms" name="terms" type="checkbox" required class="mt-1 size-5 accent-accent" />
+          <label for="terms" class="consent type-small">
+            I agree to the <a href="/privacy" class="text-link">Privacy Policy</a> and <a
+              href="/terms"
+              class="text-link">Terms of Service</a
+            >.
+          </label>
+        </div>
+        <div class="sm:col-span-2">
+          <button
+            type="submit"
+            class="min-h-13 w-full cursor-pointer rounded-md bg-accent px-6 py-3.5 font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-progress disabled:opacity-70"
+          >
+            Send message
+          </button>
+          <p id="form-status" role="status" class="type-small mt-4 font-semibold"></p>
+        </div>
+      </form>
+    </div>
+  </section>
 </Base>
 
+<style>
+  label:not(.consent) {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .optional {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  #form-status[data-state='success'] {
+    color: var(--success);
+  }
+
+  #form-status[data-state='error'] {
+    color: var(--danger);
+  }
+</style>
+
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const btn = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+  import { CONTACT_EMAIL } from '../utils/constants';
 
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form || !btn) return;
+  const SUBMIT_LABEL = 'Send message';
+  const SENT_MESSAGE = 'Message sent. We will reply within one business day.';
+  const FAILED_MESSAGE = `We couldn't send your message. Try again, or write to ${CONTACT_EMAIL}.`;
+  const RATE_LIMITED_MESSAGE = 'Too many attempts. Try again in a few minutes.';
 
-    const data = new FormData(form);
-    const payload = Object.fromEntries(data.entries());
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = document.querySelector<HTMLElement>('#form-status');
 
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-
+  async function send(payload: object): Promise<{ state: 'success' | 'error'; message: string }> {
     try {
-      const res = await fetch('/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (res.ok) {
-        form.reset();
-        btn.textContent = 'Message sent!';
-        btn.style.background = '#16a34a';
-      } else {
-        btn.textContent = 'Something went wrong — try again';
-        btn.style.background = '#dc2626';
-        btn.disabled = false;
-      }
+      if (response.ok) return { state: 'success', message: SENT_MESSAGE };
+      if (response.status === 429) return { state: 'error', message: RATE_LIMITED_MESSAGE };
+      return { state: 'error', message: FAILED_MESSAGE };
     } catch {
-      btn.textContent = 'Network error — try again';
-      btn.style.background = '#dc2626';
-      btn.disabled = false;
+      return { state: 'error', message: FAILED_MESSAGE };
     }
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!button || !status) return;
+
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
+
+    const { state, message } = await send(Object.fromEntries(new FormData(form)));
+
+    if (state === 'success') form.reset();
+    status.dataset.state = state;
+    status.textContent = message;
+    button.disabled = false;
+    button.textContent = SUBMIT_LABEL;
   });
 </script>

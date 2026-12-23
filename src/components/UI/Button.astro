@@ -1,39 +1,26 @@
 ---
-interface Props {
-  href?: string;
-  variant?: 'primary' | 'outline' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
-  class?: string;
-  type?: 'button' | 'submit' | 'reset';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'primary' | 'secondary';
 }
 
-const {
-  href,
-  variant = 'primary',
-  size = 'md',
-  class: className = '',
-  type = 'button',
-  ...rest
-} = Astro.props;
-
-const base = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
+const { variant = 'primary', class: className, ...rest } = Astro.props;
 
 const variants = {
-  primary: 'bg-accent text-white hover:bg-accent-dark focus-visible:ring-accent',
-  outline: 'border-2 border-accent text-accent hover:bg-accent-ghost focus-visible:ring-accent',
-  ghost: 'text-body hover:bg-base-muted focus-visible:ring-slate-500',
+  primary: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
+  secondary: 'border-line-strong text-heading hover:border-heading',
 };
-
-const sizes = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
-};
-
-const classes = [base, variants[variant], sizes[size], className].join(' ');
-const Tag = href ? 'a' : 'button';
 ---
 
-<Tag {...(href ? { href } : { type })} class={classes} {...rest}>
+<a
+  class:list={[
+    'type-small inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border px-5 py-3 font-semibold transition-colors duration-200',
+    variants[variant],
+    className,
+  ]}
+  {...rest}
+>
   <slot />
-</Tag>
+</a>

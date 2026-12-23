@@ -42,22 +42,22 @@ export const questions: Question[] = [
   {
     question: 'Where are your engineers, and what hours do they work?',
     answer:
-      'Our pods are based in Latin America and align with U.S. business hours, with more than eight hours of overlap every day. You get answers in real time, not the next morning.',
+      'Our pods are based in Latin America and align with U.S. business hours, with 8+ hours of overlap every day. You get answers in real time, not the next morning.',
   },
   {
     question: 'Who will actually work on my project?',
     answer:
-      "Senior engineers only. We don't put juniors or subcontractors on client work, and our engineers average more than ten years of experience.",
+      "Senior engineers only. We don't put juniors or subcontractors on client work, and our engineers average 10+ years of experience.",
   },
   {
-    question: 'How soon can you start?',
+    question: 'How quickly will I see working code?',
     answer:
-      'You see a first working commit in under 48 hours. We start shipping in the first sprint instead of spending weeks on onboarding.',
+      'Our time to a first working commit is under 48 hours. We start shipping in the first sprint instead of spending weeks on onboarding.',
   },
   {
     question: 'What kind of work do you take on?',
     answer:
-      'Modern data platforms, backend APIs, frontend applications, analytics pipelines, and AI-ready workflows, either as a new system or alongside the one you already run.',
+      'Modern data platforms, backend APIs, frontend applications, analytics pipelines, and AI-ready workflows.',
   },
   {
     question: 'Can you work in regulated industries?',

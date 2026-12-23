@@ -1,0 +1,27 @@
+---
+export const prerender = true;
+import CallToAction from '../../components/Sections/CallToAction.astro';
+import Results from '../../components/Sections/Results.astro';
+import CapabilityList from '../../components/UI/CapabilityList.astro';
+import PageHeader from '../../components/UI/PageHeader.astro';
+import { services } from '../../data/services';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+---
+
+<Base title={service.name} description={service.seoDescription}>
+  <PageHeader
+    title={service.name}
+    lede={service.lede}
+    image={service.image}
+    back={{ label: 'All services', href: '/services' }}
+  />
+  <CapabilityList title="What we deliver" items={service.capabilities} />
+  <Results />
+  <CallToAction title="Ready to build?" text={service.ctaText} />
+</Base>

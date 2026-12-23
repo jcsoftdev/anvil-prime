@@ -1,23 +1,30 @@
 ---
 export const prerender = true;
-import Base from '../layouts/Base.astro';
-import Navbar from '../components/Navigation/Navbar.astro';
-import Hero from '../components/Sections/Hero.astro';
-import Industries from '../components/Sections/Industries.astro';
+import CallToAction from '../components/Sections/CallToAction.astro';
 import CaseStudies from '../components/Sections/CaseStudies.astro';
-import Performance from '../components/Sections/Performance.astro';
+import Faq from '../components/Sections/Faq.astro';
+import Hero from '../components/Sections/Hero.astro';
+import HowWeStart from '../components/Sections/HowWeStart.astro';
+import Industries from '../components/Sections/Industries.astro';
 import Insights from '../components/Sections/Insights.astro';
-import CTAStrip from '../components/Sections/CTAStrip.astro';
+import Results from '../components/Sections/Results.astro';
+import Services from '../components/Sections/Services.astro';
+import WorkingHours from '../components/Sections/WorkingHours.astro';
+import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Technology Consulting">
-  <Navbar />
-  <main>
-    <Hero />
-    <Industries />
-    <CaseStudies />
-    <Performance />
-    <Insights />
-    <CTAStrip />
-  </main>
+<Base
+  title="Senior Nearshore Engineering for U.S. Teams"
+  description="Senior LATAM engineering pods for U.S. companies. Data platforms, backend APIs, frontend applications, and AI-ready workflows, delivered in your time zone."
+>
+  <Hero />
+  <Results />
+  <Services />
+  <WorkingHours />
+  <HowWeStart />
+  <Industries />
+  <CaseStudies />
+  <Faq />
+  <Insights />
+  <CallToAction />
 </Base>

@@ -1,109 +1,30 @@
 ---
 export const prerender = true;
+import servicesImg from '../../assets/images/services.jpg';
+import CallToAction from '../../components/Sections/CallToAction.astro';
+import HowWeStart from '../../components/Sections/HowWeStart.astro';
+import Results from '../../components/Sections/Results.astro';
+import ServiceList from '../../components/Sections/ServiceList.astro';
+import PageHeader from '../../components/UI/PageHeader.astro';
 import Base from '../../layouts/Base.astro';
-import Navbar from '../../components/Navigation/Navbar.astro';
-import { Image } from 'astro:assets';
-import servicesBg from '../../assets/images/services.jpg';
-
-const services = [
-  {
-    title: 'Industry AI',
-    href: '/services/industry-ai',
-    tagline: 'Applied AI for your vertical',
-    description: 'Transforming industry-specific use cases with Applied AI solutions that drive measurable outcomes for enterprises.',
-    capabilities: ['Vertical-specific AI models', 'Domain data pipelines', 'Compliance-ready deployments', 'Industry benchmark evaluation'],
-  },
-  {
-    title: 'Workflows AI',
-    href: '/services/workflows-ai',
-    tagline: 'Agentic systems at enterprise scale',
-    description: 'Building agentic systems that unify workflows and multiply team performance — from ideation to production.',
-    capabilities: ['Multi-agent orchestration', 'Process automation', 'Human-in-the-loop design', 'Enterprise integration'],
-  },
-  {
-    title: 'SDLC AI',
-    href: '/services/sdlc-ai',
-    tagline: 'AI-native product engineering',
-    description: 'Accelerating software product engineering with agentic pods across the full software development lifecycle.',
-    capabilities: ['AI-assisted development', 'Automated testing & QA', 'Intelligent code review', 'DevOps acceleration'],
-  },
-];
 ---
 
-<Base title="What We Do" description="Applied AI solutions — Industry AI, Workflows AI, and SDLC AI — that drive measurable outcomes for enterprises.">
-  <Navbar />
-  <main class="pt-20" style="background: #060b17;">
-
-    <section class="relative overflow-hidden" style="background: #060b17;">
-      <Image
-        src={servicesBg}
-        alt=""
-        aria-hidden="true"
-        widths={[768, 1280, 1920]}
-        sizes="100vw"
-        width={1920}
-        height={1080}
-        class="absolute inset-0 w-full h-full object-cover"
-        style="opacity: 0.35;"
-        loading="eager"
-      />
-      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(6,11,23,0.15) 0%, rgba(6,11,23,0.55) 100%);"></div>
-      <div class="absolute inset-0" aria-hidden="true" style="background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 48px 48px;"></div>
-      <div class="relative z-10 max-w-4xl mx-auto px-5 lg:px-12 py-28 sm:py-36 lg:py-44">
-        <div class="font-mono text-[11px] tracking-[0.18em] uppercase flex items-center gap-2.5 mb-6" style="color: #2cb7e8;">
-          <span style="opacity:0.7">03</span>
-          <span class="inline-block w-6 h-px bg-current opacity-50"></span>
-          <span>What We Do</span>
-        </div>
-        <h1 class="font-display font-semibold text-white leading-tight" style="font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.035em; margin: 0 0 24px;">AI That Ships.</h1>
-        <p class="text-[17px] leading-relaxed max-w-2xl" style="color: rgba(255,255,255,0.65);">
-          We build applied AI solutions across three practice areas — all engineered to production standards, not prototypes.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-16 sm:py-20 lg:py-24" style="background: var(--t-bg-card);">
-      <div class="max-w-7xl mx-auto px-5 lg:px-12">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {services.map((service) => (
-            <a href={service.href} class="group flex flex-col border transition-transform duration-200 hover:-translate-y-1 relative" style="border-color: var(--t-border); background: var(--t-bg-card); padding: 36px; text-decoration: none; color: inherit;">
-              <div class="absolute top-0 left-0 h-0.5 transition-all duration-300" style="width: 48px; background: #2cb7e8;" data-accent-bar></div>
-              <div class="font-mono text-[10px] tracking-[0.16em] uppercase mb-3" style="color: #1478c8;">{service.tagline}</div>
-              <h2 class="font-display font-semibold mb-4 group-hover:text-[#2cb7e8] transition-colors" style="font-size: 26px; letter-spacing: -0.02em; color: var(--t-heading);">{service.title}</h2>
-              <p class="text-[14px] leading-relaxed mb-6 flex-1" style="color: var(--t-body);">{service.description}</p>
-              <ul class="space-y-2">
-                {service.capabilities.map(cap => (
-                  <li class="flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] uppercase" style="color: var(--t-muted);">
-                    <span class="h-px w-4 flex-none opacity-60" style="background: #2cb7e8;"></span>
-                    {cap}
-                  </li>
-                ))}
-              </ul>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 sm:py-20" style="background: var(--t-bg-section);">
-      <div class="max-w-3xl mx-auto px-5 lg:px-12 text-center">
-        <h2 class="font-display font-semibold mb-4" style="font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.03em; color: var(--t-heading);">Ready to build?</h2>
-        <p class="text-[16px] mb-8" style="color: var(--t-body);">Tell us about your project.</p>
-        <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-colors" style="background: #1478c8;">
-          Get in Touch
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-        </a>
-      </div>
-    </section>
-
-  </main>
+<Base
+  title="Services"
+  description="Applied AI services: Industry AI, Workflows AI, and SDLC AI, engineered to production standards."
+>
+  <PageHeader
+    title="AI that ships to production"
+    lede="Three practice areas, all engineered to production standards, not prototypes."
+    image={servicesImg}
+  />
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sr-only">Our services</h2>
+      <ServiceList />
+    </div>
+  </section>
+  <Results />
+  <HowWeStart />
+  <CallToAction />
 </Base>
-
-<script>
-  document.querySelectorAll('[data-accent-bar]').forEach(bar => {
-    const card = bar.closest('a');
-    if (!card) return;
-    card.addEventListener('mouseenter', () => { (bar as HTMLElement).style.width = '100%'; });
-    card.addEventListener('mouseleave', () => { (bar as HTMLElement).style.width = '48px'; });
-  });
-</script>

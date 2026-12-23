@@ -1,0 +1,40 @@
+---
+export const prerender = true;
+import CallToAction from '../../components/Sections/CallToAction.astro';
+import CaseStudyList from '../../components/Sections/CaseStudyList.astro';
+import CapabilityList from '../../components/UI/CapabilityList.astro';
+import PageHeader from '../../components/UI/PageHeader.astro';
+import { getCaseStudies } from '../../data/case-studies';
+import { industries } from '../../data/industries';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+
+const { industry } = Astro.props;
+const relatedStudies = (await getCaseStudies()).filter(
+  (study) => study.id === industry.relatedCaseStudy
+);
+---
+
+<Base title={industry.seoTitle} description={industry.seoDescription}>
+  <PageHeader
+    title={industry.name}
+    lede={industry.lede}
+    image={industry.image}
+    back={{ label: 'All industries', href: '/industries' }}
+  />
+  <CapabilityList title="Where we help" items={industry.solutions} />
+  {
+    relatedStudies.length > 0 && (
+      <section class="pb-[clamp(4rem,2.5rem+6vw,8rem)]">
+        <div class="wrap">
+          <h2 class="type-subtitle mb-6">Related work</h2>
+          <CaseStudyList studies={relatedStudies} />
+        </div>
+      </section>
+    )
+  }
+  <CallToAction title="Ready to build?" />
+</Base>
