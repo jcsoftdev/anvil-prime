@@ -5,7 +5,7 @@ seoDescription: The terms that apply when you use anvilprime.com or contact Anvi
 effectiveDate: "2026-12-23"
 ---
 
-These terms are an agreement between you and Anvil Prime Ltd. ("Anvil Prime," "we," "us"). They apply when you use anvilprime.com or contact us through it. By using the website, or by accepting these terms in the contact form, you agree to them. If you use the website for a company, you confirm that you may accept these terms on its behalf. If you do not agree, please do not use the website.
+These terms are an agreement between you and Anvil Prime ("we," "us"). They apply when you use anvilprime.com or contact us through it. By using the website, or by accepting these terms in the contact form, you agree to them. If you use the website for a company, you confirm that you may accept these terms on its behalf. If you do not agree, please do not use the website.
 
 ## Our services have their own agreement
 
@@ -68,11 +68,9 @@ These limits apply to every kind of claim, including contract, negligence, and s
 
 To the extent the law allows, you will compensate us for losses, damages, and reasonable legal costs that result from a third party's claim caused by your misuse of this website, your breach of these terms, or your violation of another person's rights. We will tell you about the claim promptly and may take part in the defense at our own expense.
 
-## Governing law and disputes
+## Disputes
 
 Before starting a legal claim, each of us agrees to send the other a written description of the problem and to try to resolve it in good faith for 30 days. Either of us may still ask a court for urgent relief at any time.
-
-These terms are governed by the laws of the place where Anvil Prime Ltd. is registered, without regard to its conflict of laws rules. The courts of that place will have exclusive jurisdiction, unless mandatory law gives you the right to bring a claim elsewhere.
 
 ## General terms
 
@@ -84,4 +82,4 @@ We may update these terms. The new version will appear on this page with a new e
 
 ## Contact
 
-For questions about these terms, or to send a legal notice, write to Anvil Prime Ltd. at [hello@anvilprime.com](mailto:hello@anvilprime.com).
+For questions about these terms, or to send a legal notice, write to Anvil Prime at [hello@anvilprime.com](mailto:hello@anvilprime.com).

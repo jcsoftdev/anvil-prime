@@ -5,7 +5,7 @@ seoDescription: How Anvil Prime collects, uses, shares, and protects personal in
 effectiveDate: "2026-12-23"
 ---
 
-This policy explains how Anvil Prime Ltd. ("Anvil Prime," "we," "us") handles personal information collected through anvilprime.com and through messages, calls, and job applications that start here. We are responsible for that information.
+This policy explains how Anvil Prime ("we," "us") handles personal information collected through anvilprime.com and through messages, calls, and job applications that start here. We are responsible for that information.
 
 It does not cover the data we process for clients while we work on their systems. In that role we follow the client's instructions and our signed agreement with them. If your information is in a client's system, please contact that client.
 
@@ -94,4 +94,4 @@ We may update this policy. The new version will appear on this page with a new e
 
 ## Contact
 
-For questions or requests about privacy, write to Anvil Prime Ltd. at [hello@anvilprime.com](mailto:hello@anvilprime.com).
+For questions or requests about privacy, write to Anvil Prime at [hello@anvilprime.com](mailto:hello@anvilprime.com).
