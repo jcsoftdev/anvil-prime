@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { resolveClientIp } from '../../utils/client-ip';
+import { rateLimitKey, resolveClientIp } from '../../utils/client-ip';
 
 const RECIPIENTS =
   (import.meta.env.CONTACT_RECIPIENTS as string)
@@ -134,7 +134,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return jsonResponse(400, { error: 'Invalid content type' });
   }
 
-  const limited = registerRequest(resolveClientIp(request.headers, clientAddress));
+  const limited = registerRequest(rateLimitKey(resolveClientIp(request.headers, clientAddress)));
   if (limited) {
     return jsonResponse(
       429,

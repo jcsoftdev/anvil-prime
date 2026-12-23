@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { resolveClientIp } from '../src/utils/client-ip';
+import { rateLimitKey, resolveClientIp } from '../src/utils/client-ip';
 
 const VISITOR = '203.0.113.7';
 const FORGED = '198.51.100.1';
@@ -20,4 +20,17 @@ test.each([
   ['malformed header', PROXY, { 'x-forwarded-for': 'garbage' }, PROXY],
 ])('resolves the visitor with %s', (_setup, socketAddress, headers, expected) => {
   expect(resolveClientIp(new Headers(headers), socketAddress)).toBe(expected);
+});
+
+test.each([
+  ['2001:db8:1:2:3:4:5:6', '2001:db8:1:2::/64'],
+  ['2001:0DB8:1:2::9', '2001:db8:1:2::/64'],
+  ['2001:db8::7', '2001:db8:0:0::/64'],
+  ['2001:db8:1:3::9', '2001:db8:1:3::/64'],
+  ['::1', '0:0:0:0::/64'],
+  ['fe80::1%en0', 'fe80:0:0:0::/64'],
+  ['203.0.113.7', '203.0.113.7'],
+  ['unknown', 'unknown'],
+])('limits %s under %s', (ip, expected) => {
+  expect(rateLimitKey(ip)).toBe(expected);
 });

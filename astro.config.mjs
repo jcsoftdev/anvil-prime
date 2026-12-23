@@ -5,10 +5,12 @@ import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
 import { EnumChangefreq } from 'sitemap';
 
+const MAX_REQUEST_BODY_BYTES = 64 * 1024;
+
 export default defineConfig({
   site: 'https://anvilprime.com',
   output: 'server',
-  adapter: node({ mode: 'standalone' }),
+  adapter: node({ mode: 'standalone', bodySizeLimit: MAX_REQUEST_BODY_BYTES }),
   integrations: [
     sitemap({
       filter: (page) =>

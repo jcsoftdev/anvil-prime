@@ -37,6 +37,8 @@ const CLOUDFLARE_SUBNETS = [
   '2c0f:f248::/32',
 ];
 
+const IPV6_GROUPS = 8;
+const IPV6_NETWORK_GROUPS = 4;
 const IPV4_MAPPED_PREFIX = /^::ffff:(?=\d+\.)/i;
 
 const ipFamily = (ip: string) => (isIP(ip) === 6 ? 'ipv6' : 'ipv4');
@@ -75,4 +77,17 @@ export function resolveClientIp(headers: Headers, socketAddress: string): string
 
   const [visitorIp] = parseIps(headers.get('cf-connecting-ip'));
   return visitorIp ?? nearestIp;
+}
+
+function ipv6Network(ip: string): string {
+  const [address] = ip.split('%');
+  const canonical = new URL(`http://[${address}]`).hostname.slice(1, -1);
+  const [head, tail] = canonical.split('::').map((side) => side.split(':').filter(Boolean));
+  const zeros = tail ? IPV6_GROUPS - head.length - tail.length : 0;
+  const groups = [...head, ...Array<string>(zeros).fill('0'), ...(tail ?? [])];
+  return `${groups.slice(0, IPV6_NETWORK_GROUPS).join(':')}::/64`;
+}
+
+export function rateLimitKey(ip: string): string {
+  return isIP(ip) === 6 ? ipv6Network(ip) : ip;
 }
