@@ -7,6 +7,7 @@ import {
 } from 'astro:env/server';
 import type { APIRoute } from 'astro';
 import { rateLimitKey, resolveClientIp } from '../../utils/client-ip';
+import { renderContactEmail } from '../../utils/contact-email';
 import { buildRawEmail } from '../../utils/email';
 
 const RECIPIENTS = CONTACT_RECIPIENTS.split(',')
@@ -137,32 +138,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return jsonResponse(500, { error: 'No recipients configured' });
   }
 
-  const { first_name, last_name, email, company, job_title, country, industry, interest, notes } =
-    form;
-
-  const text = [
-    '--- Contact Form Submission ---',
-    `Name:       ${first_name} ${last_name}`,
-    `Email:      ${email}`,
-    `Company:    ${company || '—'}`,
-    `Job Title:  ${job_title || '—'}`,
-    `Country:    ${country || '—'}`,
-    `Industry:   ${industry || '—'}`,
-    `Interest:   ${interest || '—'}`,
-    '',
-    'Notes:',
-    notes || '(none)',
-  ].join('\n');
-
   try {
     const accessToken = await getAccessToken();
 
     const raw = buildRawEmail({
       from: `"Anvil Prime Contact" <${GMAIL_USER}>`,
       to: RECIPIENTS,
-      replyTo: email,
-      subject: `Contact Form — ${first_name} ${last_name}`,
-      body: text,
+      replyTo: form.email,
+      ...renderContactEmail(form),
     });
 
     const sendRes = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {

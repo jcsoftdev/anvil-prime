@@ -5,10 +5,13 @@ export interface Email {
   to: string[];
   replyTo: string;
   subject: string;
-  body: string;
+  text: string;
+  html: string;
 }
 
 const ENCODED_WORD_MAX_BYTES = 45;
+const BASE64_LINE = /.{1,76}/g;
+const PART_BOUNDARY = 'anvil-prime-alternative';
 const ASCII_ONLY = /^[\x20-\x7e]*$/;
 
 const byteLength = (text: string) => Buffer.byteLength(text, 'utf8');
@@ -33,17 +36,29 @@ export function encodeHeaderText(text: string): string {
     .join('\r\n ');
 }
 
-export function buildRawEmail({ from, to, replyTo, subject, body }: Email): string {
+function encodePart(contentType: string, content: string): string {
+  const base64 = Buffer.from(content, 'utf8').toString('base64');
+  return [
+    `--${PART_BOUNDARY}`,
+    `Content-Type: ${contentType}; charset=utf-8`,
+    'Content-Transfer-Encoding: base64',
+    '',
+    ...(base64.match(BASE64_LINE) ?? []),
+  ].join('\r\n');
+}
+
+export function buildRawEmail({ from, to, replyTo, subject, text, html }: Email): string {
   const message = [
     `From: ${from}`,
     `To: ${to.join(', ')}`,
     `Reply-To: ${replyTo}`,
     `Subject: ${encodeHeaderText(subject)}`,
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=utf-8',
-    'Content-Transfer-Encoding: 8bit',
+    `Content-Type: multipart/alternative; boundary="${PART_BOUNDARY}"`,
     '',
-    body,
+    encodePart('text/plain', text),
+    encodePart('text/html', html),
+    `--${PART_BOUNDARY}--`,
   ].join('\r\n');
   return Buffer.from(message, 'utf8').toString('base64url');
 }

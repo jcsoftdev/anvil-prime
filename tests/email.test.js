@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { buildRawEmail, encodeHeaderText } from '../src/utils/email';
+import { readEmail } from './helpers/email';
 
 const decodeWords = (header) =>
   header
@@ -20,16 +21,22 @@ test.each(['Contact Form — Ana Núñez', 'ñ'.repeat(200), '👩‍💻'.repea
   }
 );
 
-test('writes only ASCII before the body', () => {
-  const raw = buildRawEmail({
-    from: '"Anvil Prime Contact" <sender@example.com>',
-    to: ['team@example.com'],
-    replyTo: 'ana@example.com',
-    subject: 'Contact Form — Ana Núñez',
-    body: 'línea uno',
-  });
-  const [headers, body] = Buffer.from(raw, 'base64url').toString('utf8').split('\r\n\r\n');
-  expect(headers).toMatch(/^[\x00-\x7f]+$/);
-  expect(headers).toContain('MIME-Version: 1.0');
-  expect(body).toBe('línea uno');
+test('sends plain text and HTML in an ASCII message with short lines', () => {
+  const html = `<p>${'línea '.repeat(400)}</p>`;
+  const email = readEmail(
+    buildRawEmail({
+      from: '"Anvil Prime Contact" <sender@example.com>',
+      to: ['team@example.com'],
+      replyTo: 'ana@example.com',
+      subject: 'Contact Form — Ana Núñez',
+      text: 'línea uno',
+      html,
+    })
+  );
+  expect(email.message).toMatch(/^[\x00-\x7f]+$/);
+  expect(email.message.split('\r\n').every((line) => line.length <= 76)).toBe(true);
+  expect(email.headers).toContain('MIME-Version: 1.0');
+  expect(email.types).toEqual(['text/plain', 'text/html']);
+  expect(email['text/plain']).toBe('línea uno');
+  expect(email['text/html']).toBe(html);
 });

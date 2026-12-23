@@ -1,4 +1,5 @@
 import { beforeEach, expect, mock, test } from 'bun:test';
+import { readEmail } from './helpers/email';
 
 mock.module('astro:env/server', () => ({
   CONTACT_RECIPIENTS: 'team@example.com',
@@ -18,7 +19,7 @@ let nextVisitor = 1;
 globalThis.fetch = async (url, init) => {
   if (url.includes('oauth2')) return Response.json({ access_token: 'test-token' });
   const { raw } = JSON.parse(init.body);
-  sentEmails.push(Buffer.from(raw, 'base64url').toString('utf8'));
+  sentEmails.push(readEmail(raw));
   return Response.json({ id: 'sent' });
 };
 
@@ -44,9 +45,9 @@ test('sends a valid submission with multi-line notes', async () => {
   const res = await submit({ ...validForm, notes: 'line one\nline two' });
   expect(res.status).toBe(200);
   expect(sentEmails).toHaveLength(1);
-  expect(sentEmails[0]).toContain('Reply-To: ana@example.com\r\n');
-  expect(sentEmails[0]).toContain('Ana Núñez');
-  expect(sentEmails[0]).toContain('line one\nline two');
+  expect(sentEmails[0].headers).toContain('Reply-To: ana@example.com\r\n');
+  expect(sentEmails[0]['text/html']).toContain('Ana Núñez');
+  expect(sentEmails[0]['text/plain']).toContain('line one\nline two');
 });
 
 test.each([
