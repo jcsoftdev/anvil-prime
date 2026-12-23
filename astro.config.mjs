@@ -9,6 +9,12 @@ const MAX_REQUEST_BODY_BYTES = 64 * 1024;
 
 const serverSecret = () => envField.string({ context: 'server', access: 'secret' });
 
+const bundleServerDependencies = () => ({
+  name: 'bundle-server-dependencies',
+  apply: /** @type {const} */ ('build'),
+  config: () => ({ ssr: { noExternal: /** @type {const} */ (true), external: ['sharp'] } }),
+});
+
 export default defineConfig({
   site: 'https://anvilprime.com',
   output: 'server',
@@ -60,7 +66,7 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), bundleServerDependencies()],
   },
   image: {
     domains: [],
