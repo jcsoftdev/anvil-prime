@@ -1,0 +1,27 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import { formatDay, isoDay } from '../../utils/dates';
+import PageHeader from '../UI/PageHeader.astro';
+
+interface Props {
+  document: CollectionEntry<'legal'>;
+}
+
+const { document } = Astro.props;
+const { Content } = await render(document);
+---
+
+<PageHeader title={document.data.title} lede={document.data.summary}>
+  <p class="type-small mt-6 text-muted">
+    Effective <time datetime={isoDay(document.data.effectiveDate)}>
+      {formatDay(document.data.effectiveDate)}
+    </time>
+  </p>
+</PageHeader>
+<section class="section">
+  <div class="wrap">
+    <div class="prose max-w-[68ch]">
+      <Content />
+    </div>
+  </div>
+</section>

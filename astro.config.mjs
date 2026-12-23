@@ -30,10 +30,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('/404') &&
-        !page.includes('/privacy') &&
-        !page.includes('/terms'),
+      filter: (page) => !page.includes('/404'),
       serialize(item) {
         const url = item.url;
 

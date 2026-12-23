@@ -33,4 +33,14 @@ const insights = defineCollection({
   }),
 });
 
-export const collections = { 'case-studies': caseStudies, insights };
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    seoDescription: z.string(),
+    effectiveDate: z.coerce.date(),
+  }),
+});
+
+export const collections = { 'case-studies': caseStudies, insights, legal };

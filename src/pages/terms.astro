@@ -1,16 +1,12 @@
 ---
 export const prerender = true;
-import PageHeader from '../components/UI/PageHeader.astro';
+import LegalDocument from '../components/Sections/LegalDocument.astro';
+import { getLegalDocument } from '../data/legal';
 import Base from '../layouts/Base.astro';
+
+const document = await getLegalDocument('terms');
 ---
 
-<Base title="Terms of Service" description="Terms of Service for Anvil Prime." noindex>
-  <PageHeader title="Terms of Service" lede="The terms and conditions governing your use of Anvil Prime services." />
-  <section class="section">
-    <div class="wrap">
-      <div class="prose max-w-[68ch]">
-        <p>This page is coming soon.</p>
-      </div>
-    </div>
-  </section>
+<Base title={document.data.title} description={document.data.seoDescription}>
+  <LegalDocument document={document} />
 </Base>
