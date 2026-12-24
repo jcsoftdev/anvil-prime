@@ -44,3 +44,13 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Deploy
+
+GitHub Actions builds the image and Dokploy only pulls it (`.github/workflows/image.yml`).
+
+- A push to `main` that changes the site publishes `ghcr.io/jcsoftdev/anvil-prime` as `main` and `sha-<commit>`, then asks Dokploy to deploy it.
+- The build runs without a layer cache: it takes a few seconds, less than saving and restoring one.
+- To roll back, set the image tag to `sha-<commit>` in Dokploy and deploy.
+
+The deploy step needs the repository secrets `DOKPLOY_URL` and `DOKPLOY_API_KEY`, and the variables `DOKPLOY_APP_ID` and `DOKPLOY_PULLS_IMAGES`.
